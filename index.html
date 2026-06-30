@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chollada Health Services v1.1</title>
+<style>
+:root{
+  --g:#7fcfb6;--gd:#2f8f79;--b:#1f5f99;--gold:#e5a600;--bg:#f6fbfa;--t:#1f2937;--m:#667085;--l:#e5ecea;--dark:#12312b;
+  --softblue:#eef8ff;--softgold:#fff7e6;--red:#b42318;--pink:#d4447a;--purple:#7a5af8;--orange:#f79009;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai",sans-serif;background:
+radial-gradient(circle at top left,rgba(127,207,182,.25),transparent 35%),
+radial-gradient(circle at 90% 10%,rgba(31,95,153,.10),transparent 25%),
+var(--bg);color:var(--t)}
+.hero{width:min(1180px,calc(100% - 28px));margin:0 auto;padding:30px 0 18px;text-align:center}
+.brand{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--l);border-radius:999px;padding:8px 14px;color:var(--gd);font-weight:950;box-shadow:0 8px 20px rgba(16,24,40,.05)}
+.dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--b))}
+h1{margin:16px auto 8px;font-size:clamp(32px,7vw,58px);letter-spacing:-.06em;color:var(--dark);line-height:1.05}
+.sub{max-width:900px;margin:0 auto;color:var(--m);line-height:1.75;font-size:16px}
+.wrap{width:min(1180px,calc(100% - 28px));margin:0 auto 42px}
+.notice{background:#fff7e6;border:1px solid #fedf89;color:#7a4f01;border-radius:18px;padding:13px 15px;line-height:1.65;margin:12px 0 18px}
+.panel{background:rgba(255,255,255,.88);border:1px solid var(--l);border-radius:28px;padding:18px;box-shadow:0 18px 50px rgba(16,24,40,.08);backdrop-filter:blur(10px)}
+.headRow{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;margin:2px 4px 16px}
+.headRow h2{margin:0;color:var(--dark);font-size:24px;letter-spacing:-.03em}
+.headRow p{margin:4px 0 0;color:var(--m);line-height:1.6}
+.quick{display:inline-flex;align-items:center;gap:8px;background:#eef8ff;color:#175cd3;border:1px solid #b2ddff;border-radius:999px;padding:8px 12px;font-weight:900;font-size:13px;white-space:nowrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 4px 16px}
+.tab{border:1px solid var(--l);background:#fff;color:#475467;border-radius:999px;padding:10px 13px;font-weight:950;cursor:pointer}
+.tab.active{background:linear-gradient(135deg,var(--gd),var(--b));color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{position:relative;min-height:320px;background:#fff;border:1px solid var(--l);border-radius:24px;padding:0;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;box-shadow:0 10px 24px rgba(16,24,40,.06);transition:.18s;cursor:pointer}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(16,24,40,.12)}
+.visual{height:138px;position:relative;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 86%,#12312b),color-mix(in srgb,var(--accent) 42%,white));}
+.visual:before{content:"";position:absolute;inset:-55px -50px auto auto;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.25)}
+.visual:after{content:"";position:absolute;left:-22px;bottom:-44px;width:190px;height:90px;border-radius:999px;background:rgba(255,255,255,.18);transform:rotate(-12deg)}
+.vicon{position:absolute;right:18px;bottom:14px;width:76px;height:76px;border-radius:24px;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:42px;box-shadow:0 12px 24px rgba(16,24,40,.14);border:1px solid rgba(255,255,255,.55)}
+.vmini{position:absolute;left:16px;top:16px;color:#fff;font-weight:950;font-size:13px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 10px;backdrop-filter:blur(6px)}
+.vline{position:absolute;left:16px;bottom:20px;width:74px;height:8px;border-radius:999px;background:rgba(255,255,255,.82);box-shadow:0 16px 0 rgba(255,255,255,.52),0 32px 0 rgba(255,255,255,.33)}
+.body{padding:15px;display:flex;flex-direction:column;flex:1}
+.card h3{margin:0 0 8px;color:var(--dark);font-size:20px;letter-spacing:-.03em;line-height:1.25}
+.card p{margin:0;color:var(--m);line-height:1.58;font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:12px;font-weight:900;border-radius:999px;padding:5px 8px;background:#f8fafc;border:1px solid var(--l);color:#475467}
+.cta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:16px;background:linear-gradient(135deg,var(--dark),var(--b));color:#fff;padding:11px 12px;font-weight:950}
+.internal{--accent:#2f8f79}.peds{--accent:#2e90fa}.surgery{--accent:#e5a600}.ortho{--accent:#1f5f99}.weight{--accent:#7a5af8}.neuro{--accent:#d4447a}.ent{--accent:#f79009}.care{--accent:#2f8f79}.rehab{--accent:#1f5f99}.dental{--accent:#2e90fa}.gym{--accent:#e5a600}.sleep{--accent:#7a5af8}
+.detail{display:none;margin-top:16px}
+.detail.show{display:block}
+.detailShell{background:#fff;border:1px solid var(--l);border-radius:26px;box-shadow:0 16px 44px rgba(16,24,40,.12);overflow:hidden}
+.detailHero{display:grid;grid-template-columns:1.05fr .95fr;background:linear-gradient(135deg,#12312b,#1f5f99);color:#fff;min-height:250px}
+.detailText{padding:24px}.detailText h2{margin:0;color:#fff;font-size:clamp(28px,5vw,42px);letter-spacing:-.05em}.detailText p{color:#d0d5dd;margin:10px 0 0;line-height:1.65}
+.detailVisual{position:relative;min-height:250px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 85%,#12312b),color-mix(in srgb,var(--accent) 45%,white));overflow:hidden}
+.detailVisual:before{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.24)}
+.detailVisual:after{content:"";position:absolute;left:-70px;bottom:-90px;width:300px;height:160px;border-radius:999px;background:rgba(255,255,255,.14);transform:rotate(-10deg)}
+.bigIcon{position:absolute;right:34px;bottom:34px;width:130px;height:130px;border-radius:34px;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:74px;box-shadow:0 18px 36px rgba(16,24,40,.18);border:1px solid rgba(255,255,255,.65)}
+.fakeChart{position:absolute;left:28px;top:34px;width:190px;height:150px;border-radius:24px;background:rgba(255,255,255,.88);box-shadow:0 15px 30px rgba(16,24,40,.12);padding:18px}
+.fakeChart div{height:10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 52%,white);margin-bottom:14px}.fakeChart div:nth-child(2){width:70%}.fakeChart div:nth-child(3){width:86%}.fakeChart div:nth-child(4){width:56%}
+.detailBody{padding:18px}
+.section{border:1px solid var(--l);border-radius:20px;padding:14px;margin-bottom:12px;background:#fff;position:relative;overflow:hidden}
+.section:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--g),var(--b))}
+.section h3{margin:0 0 8px;color:var(--dark)}
+.section p,.section li{color:#344054;line-height:1.7}
+ul{margin:8px 0 0;padding-left:22px}
+.priceGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.priceBox{border:1px solid var(--l);border-radius:18px;padding:14px;background:#f8fafc}
+.priceBox b{display:block;color:#12312b}.price{font-size:24px;font-weight:950;color:#027a48;margin-top:4px}
+.note{font-size:13px;color:#7a4f01;background:#fff7e6;border:1px solid #fedf89;border-radius:14px;padding:10px;margin-top:10px;line-height:1.65}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button,a.btn{border:0;border-radius:14px;padding:12px 15px;font-weight:950;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit}
+.primary{background:linear-gradient(135deg,var(--gd),var(--b));color:#fff}.ghost{background:#f8fafc;color:#475467;border:1px solid var(--l)}.outline{background:#fff;color:var(--gd);border:1px solid rgba(47,143,121,.35)}
+.leadbox{background:#f8fafc;border:1px solid var(--l);border-radius:18px;padding:14px;margin-top:12px}.leadform{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.leadform input,.leadform textarea,.leadform select{border:1px solid var(--l);border-radius:14px;padding:12px;font-size:16px;font-family:inherit;background:#fff}.leadform textarea{grid-column:1/-1;min-height:86px}.serviceChecks{grid-column:1/-1;display:grid;gap:8px}.chk{display:grid;grid-template-columns:22px 1fr;gap:9px;background:#fff;border:1px solid var(--l);border-radius:14px;padding:10px;line-height:1.5;font-size:14px}.chk input{width:18px;height:18px}.status{font-size:13px;margin-top:8px;color:var(--m)}
+.footerGrid{display:grid;grid-template-columns:1.3fr .8fr;gap:14px;margin-top:14px}.infoBox{background:#fff;border:1px solid var(--l);border-radius:22px;padding:16px;box-shadow:0 10px 24px rgba(16,24,40,.05)}.infoBox h3{margin:0 0 8px;color:var(--dark)}.infoBox p,.infoBox li{color:var(--m);line-height:1.65}
+@media(max-width:1120px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.grid,.footerGrid,.detailHero{grid-template-columns:1fr}.priceGrid{grid-template-columns:1fr}.headRow{display:block}.quick{margin-top:10px}.detailHero{min-height:auto}.detailVisual{min-height:230px}}
+@media(max-width:620px){.grid,.leadform{grid-template-columns:1fr}.card{min-height:auto}.actions button,.actions a{width:100%}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="brand"><span class="dot"></span>CHOLLADA hospital</div>
+  <h1>บริการของเรา</h1>
+  <p class="sub">รวม OPD/Clinic และบริการสุขภาพภายในโรงพยาบาลชลลดา ให้เลือกดูรายละเอียดเบื้องต้นและฝากข้อมูลให้เจ้าหน้าที่ติดต่อกลับ</p>
+</section>
+
+<main class="wrap">
+  <div class="notice"><b>หมายเหตุ:</b> รายละเอียด เวลาออกตรวจ และค่าบริการเป็นข้อมูลเบื้องต้น อาจเปลี่ยนแปลงตามตารางแพทย์และการประเมินจริง กรุณาติดต่อโรงพยาบาลเพื่อยืนยันก่อนเข้ารับบริการ</div>
+
+  <section class="panel" id="top">
+    <div class="headRow">
+      <div>
+        <h2>เลือกบริการที่สนใจ</h2>
+        <p>กดแต่ละบริการเพื่อเปิดรายละเอียด ภาพประกอบ และช่องให้เจ้าหน้าที่ติดต่อกลับ</p>
+      </div>
+      <div class="quick">OPD / Clinic / Health Services</div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="filterServices('all',this)">ทั้งหมด</button>
+      <button class="tab" onclick="filterServices('opd',this)">OPD / Clinic</button>
+      <button class="tab" onclick="filterServices('support',this)">บริการสุขภาพ</button>
+      <button class="tab" onclick="filterServices('elderly',this)">ดูแลผู้สูงอายุ</button>
+    </div>
+
+    <div class="grid" id="serviceGrid"></div>
+
+    <section id="detail" class="detail"></section>
+
+    <div class="footerGrid">
+      <div class="infoBox">
+        <h3>เลือกไม่ถูกควรเริ่มจากไหนดี?</h3>
+        <ul>
+          <li>มีอาการทั่วไปหรือโรคเรื้อรัง → OPD อายุรกรรม</li>
+          <li>เด็กป่วย วัคซีน หรือพัฒนาการ → OPD กุมารเวช</li>
+          <li>ปวดข้อ ปวดหลัง กระดูก/กล้ามเนื้อ → OPD ศัลยกรรมกระดูก หรือกายภาพ</li>
+          <li>น้ำหนักเกิน อ้วนลงพุง → Clinic ให้คำปรึกษาเรื่องการลดน้ำหนัก</li>
+          <li>นอนกรน ง่วงกลางวัน → บริการตรวจการนอนหลับ</li>
+        </ul>
+      </div>
+      <div class="infoBox">
+        <h3>ติดต่อโรงพยาบาล</h3>
+        <p>โรงพยาบาลชลลดา<br>โทร 02 571 7799<br>LINE OA: CHOLLADA hospital</p>
+        <div class="actions">
+          <a class="btn primary" href="tel:025717799">โทรสอบถาม</a>
+          <a class="btn outline" href="chollada_booking_google_sheet_connected.html">ขอนัดหมาย</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const LEAD_ENDPOINT = "";
+
+const services = {
+  internal:{
+    group:"opd", cls:"internal", icon:"🩺", tag:"OPD", title:"OPD อายุรกรรม", subtitle:"ตรวจรักษาโรคทั่วไปและโรคเรื้อรังในผู้ใหญ่",
+    summary:"เหมาะสำหรับผู้ใหญ่ที่มีอาการเจ็บป่วยทั่วไป ตรวจสุขภาพ ติดตามโรคประจำตัว หรือปรึกษาปัญหาสุขภาพที่ต้องการประเมินโดยแพทย์อายุรกรรม",
+    details:["ตรวจรักษาโรคทั่วไปในผู้ใหญ่","ติดตามโรคเรื้อรัง เช่น ความดัน เบาหวาน ไขมัน ไต ตับ","ประเมินอาการทั่วไป เช่น ไข้ ไอ เหนื่อย ปวดท้อง เวียนศีรษะ","เชื่อมต่อการตรวจสุขภาพและ package ที่เหมาะสม","ส่งต่อเฉพาะทางเมื่อจำเป็น"],
+    prices:[], note:"ค่าแพทย์ ค่ายา และค่าตรวจเพิ่มเติมขึ้นกับการประเมินจริง", interests:["OPD อายุรกรรม","ตรวจสุขภาพ","ติดตามโรคเรื้อรัง"]
+  },
+  peds:{
+    group:"opd", cls:"peds", icon:"👶", tag:"OPD", title:"OPD กุมารเวช", subtitle:"ตรวจรักษาเด็ก วัคซีน และคำแนะนำสุขภาพเด็ก",
+    summary:"เหมาะสำหรับเด็กที่มีอาการเจ็บป่วยทั่วไป ทบทวนวัคซีน ประเมินน้ำหนักส่วนสูง หรือปรึกษาปัญหาสุขภาพเด็ก",
+    details:["ตรวจรักษาเด็กป่วยทั่วไป เช่น ไข้ ไอ น้ำมูก ท้องเสีย","ทบทวนสมุดวัคซีนและวัคซีนเสริม","ประเมินการเติบโต น้ำหนัก ส่วนสูง และโภชนาการเบื้องต้น","ให้คำแนะนำการดูแลเด็กตามวัย","ส่งต่อเฉพาะทางเมื่อจำเป็น"],
+    prices:[], note:"กรุณานำสมุดวัคซีนและประวัติการรักษาเดิมมาด้วย", interests:["OPD กุมารเวช","วัคซีนเด็ก","ประเมินการเติบโต"]
+  },
+  surgery:{
+    group:"opd", cls:"surgery", icon:"🩹", tag:"OPD", title:"OPD ศัลยกรรม", subtitle:"ประเมินแผล ก้อน ปวดท้อง และปัญหาทางศัลยกรรมทั่วไป",
+    summary:"สำหรับผู้ที่มีแผล ก้อน ฝี ปวดท้อง หรือปัญหาที่อาจต้องประเมินโดยแพทย์ศัลยกรรม รวมถึงหัตถการเล็กตามความเหมาะสม",
+    details:["ประเมินแผล ฝี ก้อน หรืออาการบวมแดง","ประเมินอาการปวดท้องหรือปัญหาทางศัลยกรรมทั่วไป","ติดตามแผลหลังผ่าตัดหรือหลังทำหัตถการ","ให้คำแนะนำการส่งต่อหากต้องการการผ่าตัดที่ซับซ้อน","บริการขึ้นกับข้อจำกัดและความพร้อมของโรงพยาบาล"],
+    prices:[], note:"โรงพยาบาลมี minor OR/หัตถการเล็กบางรายการ กรุณาติดต่อเพื่อสอบถามก่อน", interests:["OPD ศัลยกรรม","ตรวจแผล","ประเมินก้อน/ฝี"]
+  },
+  ortho:{
+    group:"opd", cls:"ortho", icon:"🦴", tag:"OPD", title:"OPD ศัลยกรรมกระดูก", subtitle:"ปวดข้อ ปวดหลัง บาดเจ็บกระดูกและกล้ามเนื้อ",
+    summary:"เหมาะสำหรับผู้มีอาการปวดเข่า ปวดหลัง ปวดไหล่ ข้อเคล็ด ข้อเสื่อม หรือบาดเจ็บของกระดูกและกล้ามเนื้อ",
+    details:["ประเมินอาการปวดข้อ ปวดหลัง ปวดคอ บ่า ไหล่","ประเมินบาดเจ็บ กระดูก กล้ามเนื้อ เอ็น และข้อ","ให้คำแนะนำเรื่องยา กายภาพ อุปกรณ์พยุง หรือการส่งต่อ","เชื่อมต่อแผนกกายภาพบำบัดและโปรแกรมฟื้นฟู","ติดตามอาการหลังการรักษา"],
+    prices:[], note:"หากมีอุบัติเหตุรุนแรง ปวดมาก หรือผิดรูป ควรติดต่อโรงพยาบาลทันที", interests:["OPD ศัลยกรรมกระดูก","ปวดข้อ/ปวดหลัง","กายภาพบำบัด"]
+  },
+  weight:{
+    group:"opd", cls:"weight", icon:"⚖️", tag:"Clinic", title:"Clinic ให้คำปรึกษาเรื่องการลดน้ำหนัก", subtitle:"ดูแลน้ำหนัก โรคอ้วนลงพุง และ metabolic risk",
+    summary:"เหมาะสำหรับผู้มี BMI เกินเกณฑ์ อ้วนลงพุง ไขมันสูง เบาหวาน ความดัน หรือกังวลเรื่อง sleep apnea ที่เกี่ยวข้องกับน้ำหนัก",
+    details:["ประเมิน BMI รอบเอว และความเสี่ยงโรคหัวใจและหลอดเลือด","คัดกรองโรคร่วม เช่น เบาหวาน ไขมัน ความดัน ไขมันพอกตับ","พิจารณาโปรแกรมลดน้ำหนักและยาฉีดตามความเหมาะสม","เชื่อมต่อเป็นสุขยิมและคำแนะนำการออกกำลังกาย","ประเมินความเสี่ยงนอนกรน/หยุดหายใจขณะนอนหลับ"],
+    prices:[{label:"Package 12 สัปดาห์",value:"25,580 บาท"}], note:"ไม่รวมค่ายาอื่น ๆ นอกเหนือจากยาฉีด และค่าบริการฉีดยาเพิ่มเติมครั้งละ 100 บาท ตามเงื่อนไข package", interests:["Clinic ลดน้ำหนัก","Weight clinic","Metabolic risk"]
+  },
+  neuro:{
+    group:"opd", cls:"neuro", icon:"🧠", tag:"Clinic", title:"Clinic ผู้ป่วยโรคสมองและระบบประสาท", subtitle:"ประเมินอาการทางสมอง เส้นประสาท และ stroke follow-up",
+    summary:"เหมาะสำหรับผู้มีอาการปวดศีรษะ เวียนศีรษะ ชา อ่อนแรง เดินเซ หลงลืม หรือผู้ป่วยหลัง stroke ที่ต้องการติดตามต่อเนื่อง",
+    details:["ประเมินอาการปวดศีรษะ เวียนศีรษะ ชา อ่อนแรง","ติดตามผู้ป่วยโรคหลอดเลือดสมองหรือ post-stroke","ประเมินอาการเดินเซ สั่น หลงลืม หรืออาการทางระบบประสาท","เชื่อมต่อกายภาพบำบัดและโปรแกรมฟื้นฟูเมื่อเหมาะสม","ส่งต่อกรณีฉุกเฉินหรือซับซ้อน"],
+    prices:[], note:"หากมีอาการแขนขาอ่อนแรงเฉียบพลัน ปากเบี้ยว พูดไม่ชัด ให้ไปโรงพยาบาลทันทีหรือโทร 1669", interests:["Clinic สมองและระบบประสาท","Post-stroke follow-up","ชาหรืออ่อนแรง"]
+  },
+  ent:{
+    group:"opd", cls:"ent", icon:"👂", tag:"OPD", title:"OPD หู คอ จมูก", subtitle:"ตรวจอาการหู คอ จมูก ภูมิแพ้ และปัญหาการได้ยิน",
+    summary:"เหมาะสำหรับผู้มีอาการเจ็บคอ คัดจมูก น้ำมูกเรื้อรัง หูอื้อ เวียนศีรษะ ไซนัส หรือสงสัยโรคทางหู คอ จมูก",
+    details:["ตรวจอาการเจ็บคอ ต่อมทอนซิล ไอ หรือเสียงแหบ","ประเมินคัดจมูก น้ำมูกเรื้อรัง ไซนัส และภูมิแพ้","ประเมินหูอื้อ ปวดหู เวียนศีรษะ หรือปัญหาการได้ยิน","ให้คำแนะนำการรักษาและการส่งต่อเมื่อจำเป็น","สามารถเชื่อมต่อบริการตรวจการนอนหลับในกลุ่มนอนกรน"],
+    prices:[], note:"หากมีหายใจลำบากมาก กลืนลำบากรุนแรง หรือเลือดออกมาก ควรติดต่อโรงพยาบาลทันที", interests:["OPD หู คอ จมูก","ภูมิแพ้/ไซนัส","หูอื้อ/เวียนศีรษะ"]
+  },
+  care:{
+    group:"elderly", cls:"care", icon:"🏡", tag:"Senior care", title:"บ้านเป็นสุข", subtitle:"รับดูแลผู้ป่วยติดเตียง post-stroke และ post-op",
+    summary:"บริการดูแลผู้สูงอายุและผู้ป่วยที่ต้องการการดูแลต่อเนื่อง ใกล้โรงพยาบาลและประสานทีมแพทย์/พยาบาล/กายภาพได้",
+    details:["รับดูแลผู้ป่วยติดเตียงหรือช่วยเหลือตัวเองได้น้อย","ดูแลผู้ป่วย post-stroke ที่ต้องการฟื้นฟูและดูแลประจำวัน","ดูแลผู้ป่วย post-op หรือหลังออกจากโรงพยาบาลที่ยังต้องการ support","ประสานดูแลร่วมกับแพทย์ พยาบาล นักกายภาพ และทีมผู้ดูแล","เหมาะกับครอบครัวที่ต้องการสถานที่ดูแลใกล้โรงพยาบาล"],
+    prices:[], note:"รายละเอียดค่าใช้จ่ายขึ้นกับระดับการดูแล ห้องพัก อุปกรณ์ และความซับซ้อนของผู้ป่วย", interests:["บ้านเป็นสุข","ดูแลผู้ป่วยติดเตียง","Post stroke care","Post-op care"]
+  },
+  rehab:{
+    group:"support", cls:"rehab", icon:"🧑‍🦯", tag:"Support", title:"แผนกกายภาพบำบัด", subtitle:"โปรแกรมกายภาพและเครื่องมือพิเศษ",
+    summary:"บริการฟื้นฟูและลดอาการปวดโดยเริ่มจากการตรวจประเมินโดยแพทย์ จากนั้นวางแผนกายภาพตามปัญหาและเป้าหมายของผู้ป่วย",
+    details:["ตรวจประเมินโดยแพทย์ก่อนเริ่มโปรแกรม","วางแผนการรักษาร่วมกับนักกายภาพบำบัด","เหมาะกับอาการปวดกล้ามเนื้อ/ข้อ ปวดหลัง ปวดคอ ฟื้นฟูหลังบาดเจ็บหรือหลังผ่าตัด","เครื่องมือพิเศษ: Shortwave diathermy","เครื่องมือพิเศษ: Ultrasound","เครื่องมือพิเศษ: Traction","เครื่องมือพิเศษ: Electrical stimulation","บริการ Hot pack / Cold pack ตามข้อบ่งชี้"],
+    prices:[{label:"เริ่มต้นประมาณ",value:"900 บาท/ครั้ง"}], note:"ค่าใช้จ่ายขึ้นกับการประเมินและโปรแกรมที่ได้รับจริง อาจมีค่าแพทย์หรือค่าบริการอื่นเพิ่มเติม", interests:["กายภาพบำบัด","Shortwave diathermy","Ultrasound therapy","Traction","Electrical stimulation"]
+  },
+  dental:{
+    group:"support", cls:"dental", icon:"🦷", tag:"Support", title:"แผนกทันตกรรม", subtitle:"ดูแลสุขภาพช่องปากและฟันสำหรับครอบครัว",
+    summary:"บริการทันตกรรมภายในโรงพยาบาล สำหรับตรวจสุขภาพช่องปากและการดูแลฟันเบื้องต้น",
+    details:["ตรวจสุขภาพช่องปากและฟัน","ให้คำแนะนำการดูแลสุขภาพช่องปาก","เหมาะสำหรับผู้ใหญ่ เด็ก และผู้สูงอายุที่ต้องการตรวจฟันประจำ","สามารถเชื่อมต่อกับโปรแกรมตรวจสุขภาพหรือบริการอื่นของโรงพยาบาลได้"],
+    prices:[], note:"รายละเอียดหัตถการและค่าใช้จ่ายทันตกรรมจะขึ้นกับการตรวจประเมินจริง", interests:["ทันตกรรม","ตรวจสุขภาพช่องปาก","สอบถามบริการทันตกรรม"]
+  },
+  gym:{
+    group:"support", cls:"gym", icon:"🏋️", tag:"Support", title:"เป็นสุข ยิม", subtitle:"ฟิตเนส เครื่องออกกำลังกาย และสนามพิคเคิลบอล",
+    summary:"พื้นที่ออกกำลังกายสำหรับคนในชุมชนและผู้ที่ต้องการดูแลสุขภาพ พร้อมเครื่องออกกำลังกายหลากหลายรูปแบบและคำแนะนำเบื้องต้น",
+    details:["บริการเครื่องออกกำลังกายหลากหลายรูปแบบ","มีทีมให้คำแนะนำการใช้อุปกรณ์และการออกกำลังกายเบื้องต้น","เหมาะกับผู้ที่ต้องการลดน้ำหนัก เพิ่มความแข็งแรง หรือเริ่มดูแลสุขภาพ","มีสนามพิคเคิลบอล","สามารถใช้ร่วมกับ weight clinic หรือ cardio-metabolic care ในอนาคต"],
+    prices:[{label:"รายครั้ง",value:"150 บาท"},{label:"รายเดือน",value:"963 บาท"},{label:"รายปี",value:"7,999 บาท",sub:"แถมฟรี 2 เดือน"}], note:"เงื่อนไขราคาและช่วงเวลาการใช้งานอาจมีการปรับเปลี่ยน กรุณาสอบถามก่อนใช้บริการ", interests:["เป็นสุข ยิม","Fitness","Pickleball","โปรแกรมออกกำลังกาย"]
+  },
+  sleep:{
+    group:"support", cls:"sleep", icon:"🌙", tag:"Support", title:"บริการตรวจการนอนหลับ", subtitle:"สำหรับนอนกรนหรือสงสัยหยุดหายใจขณะนอนหลับ",
+    summary:"เหมาะสำหรับผู้ที่นอนกรน ง่วงกลางวัน ตื่นไม่สดชื่น หรือมีคนสังเกตว่าหยุดหายใจขณะนอนหลับ เพื่อคัดกรองความเสี่ยงและวางแผนตรวจเพิ่มเติม",
+    details:["ประเมินอาการนอนกรนและความเสี่ยง obstructive sleep apnea","เหมาะกับผู้ที่ง่วงกลางวัน หลับไม่สดชื่น ปวดหัวตอนเช้า หรือมีความดันโลหิตสูงร่วม","ให้คำแนะนำเรื่องการตรวจการนอนหลับที่เหมาะสม","สามารถเชื่อมกับ weight clinic หรือ cardio-metabolic program ในผู้ที่มีน้ำหนักเกิน"],
+    prices:[], note:"รายละเอียดชนิดการตรวจและค่าใช้จ่ายจะขึ้นกับการประเมินและบริการที่เลือก", interests:["ตรวจการนอนหลับ","นอนกรน","หยุดหายใจขณะนอนหลับ","Sleep apnea"]
+  }
+};
+
+let currentService = "";
+
+function renderServices(group="all"){
+  const list = Object.entries(services).filter(([k,s])=>group==="all" || s.group===group);
+  document.getElementById("serviceGrid").innerHTML = list.map(([key,s]) => `
+    <article class="card ${s.cls}" onclick="showService('${key}')">
+      <div class="visual">
+        <div class="vmini">${s.tag}</div>
+        <div class="vline"></div>
+        <div class="vicon">${s.icon}</div>
+      </div>
+      <div class="body">
+        <h3>${s.title}</h3>
+        <p>${s.subtitle}</p>
+        <div class="tags">${s.interests.slice(0,3).map(x=>`<span class="tag">${x}</span>`).join("")}</div>
+        <div class="cta"><span>ดูรายละเอียด</span><span>›</span></div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function filterServices(group, btn){
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  btn.classList.add("active");
+  renderServices(group);
+  document.getElementById("detail").className = "detail";
+}
+
+function showService(key){
+  currentService = key;
+  const s = services[key];
+  const priceHtml = s.prices.length ? `<div class="priceGrid">${s.prices.map(p=>`<div class="priceBox"><b>${p.label}</b><div class="price">${p.value}</div>${p.sub?`<div class="tag" style="display:inline-flex;margin-top:6px">${p.sub}</div>`:""}</div>`).join("")}</div>` : `<div class="note">ยังไม่ได้ระบุราคาในหน้านี้ กรุณาติดต่อโรงพยาบาลเพื่อประเมินรายละเอียดและค่าใช้จ่าย</div>`;
+  const detail = document.getElementById("detail");
+  detail.className = "detail show";
+  detail.innerHTML = `
+    <div class="detailShell ${s.cls}">
+      <div class="detailHero">
+        <div class="detailText">
+          <div class="quick" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22);color:#fff;margin-bottom:14px">${s.tag}</div>
+          <h2>${s.title}</h2>
+          <p>${s.subtitle}</p>
+        </div>
+        <div class="detailVisual">
+          <div class="fakeChart"><div></div><div></div><div></div><div></div></div>
+          <div class="bigIcon">${s.icon}</div>
+        </div>
+      </div>
+      <div class="detailBody">
+        <div class="section">
+          <h3>ภาพรวมบริการ</h3>
+          <p>${s.summary}</p>
+        </div>
+        <div class="section">
+          <h3>รายละเอียดที่ให้บริการ</h3>
+          <ul>${s.details.map(x=>`<li>${x}</li>`).join("")}</ul>
+        </div>
+        <div class="section">
+          <h3>ค่าใช้จ่ายเบื้องต้น</h3>
+          ${priceHtml}
+          <div class="note">${s.note}</div>
+        </div>
+        ${leadBox(s)}
+        <div class="actions">
+          <a class="btn primary" href="chollada_booking_google_sheet_connected.html">ขอนัดหมาย</a>
+          <a class="btn outline" href="tel:025717799">โทรสอบถาม</a>
+          <button class="ghost" type="button" onclick="document.getElementById('detail').className='detail';location.hash='top'">ปิดรายละเอียด</button>
+        </div>
+      </div>
+    </div>
+  `;
+  detail.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function leadBox(s){
+  return `<div class="leadbox"><b>สนใจให้ทีมโรงพยาบาลติดต่อกลับหรือไม่?</b><p class="note" style="margin-top:8px">กรุณาทิ้งชื่อ เบอร์โทรศัพท์ และหัวข้อที่ต้องการให้เจ้าหน้าที่ติดต่อกลับ</p><label class="chk"><input id="leadConsent" type="checkbox" onchange="document.getElementById('leadForm').style.display=this.checked?'grid':'none'">ยินยอมให้โรงพยาบาลชลลดาติดต่อกลับ</label><div id="leadForm" class="leadform" style="display:none"><div class="serviceChecks">${s.interests.map((x,i)=>`<label class="chk"><input type="checkbox" name="interest" value="${x}" ${i===0?"checked":""}>${x}</label>`).join("")}</div><input id="leadName" placeholder="ชื่อ-นามสกุล / ชื่อที่สะดวกให้ติดต่อ"><input id="leadPhone" placeholder="เบอร์โทรศัพท์"><input id="leadTopic" placeholder="หัวข้อที่ต้องการให้ติดต่อกลับ เช่น ${s.title}"><select id="leadTime"><option value="">ช่วงเวลาที่สะดวกให้ติดต่อ</option><option>ช่วงเช้า</option><option>ช่วงบ่าย</option><option>ช่วงเย็น</option><option>ติดต่อได้ตลอด</option></select><textarea id="leadNote" placeholder="รายละเอียดเพิ่มเติม เช่น อาการ ความต้องการ หรือวันเวลาที่สะดวก"></textarea><button class="primary" type="button" onclick="sendLead()">ส่งข้อมูลให้ติดต่อกลับ</button><div id="leadStatus" class="status"></div></div></div>`;
+}
+
+async function sendLead(){
+  const s = services[currentService];
+  const name=document.getElementById("leadName").value.trim();
+  const phone=document.getElementById("leadPhone").value.trim();
+  const leadTopic=document.getElementById("leadTopic").value.trim();
+  const leadTime=document.getElementById("leadTime").value;
+  const note=document.getElementById("leadNote").value.trim();
+  const interests=[...document.querySelectorAll("input[name=interest]:checked")].map(x=>x.value).join(", ");
+  const st=document.getElementById("leadStatus");
+  if(!name||!phone){st.textContent="กรุณากรอกชื่อและเบอร์โทร";return}
+  if(!interests && !leadTopic){st.textContent="กรุณาเลือกหรือกรอกหัวข้อที่ต้องการให้ติดต่อกลับ";return}
+
+  const payload={
+    submittedAt:new Date().toLocaleString("th-TH"),
+    module:"Health Services / OPD",
+    topic:"บริการของเรา",
+    assessmentTopic:s.title,
+    recommendedPackage:s.title,
+    selectedService:interests,
+    interest:interests,
+    leadTopic,
+    contactTopic:leadTopic,
+    preferredContactTime:leadTime,
+    note,
+    resultSummary:`สนใจบริการ: ${s.title} | ${s.subtitle}`,
+    name,
+    phone,
+    consent:"Yes",
+    status:"รอติดต่อกลับ",
+    source:"Chollada Health Services Web"
+  };
+
+  try{
+    if(LEAD_ENDPOINT){
+      await fetch(LEAD_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+    }
+    st.textContent="ส่งข้อมูลเรียบร้อย ทีมงานจะติดต่อกลับ";
+  }catch(e){
+    st.textContent="ส่งข้อมูลไม่สำเร็จ กรุณาโทร 02 571 7799";
+  }
+}
+
+renderServices("all");
+</script>
+</body>
+</html>
